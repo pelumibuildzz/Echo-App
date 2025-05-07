@@ -1,21 +1,31 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import './globals.css'
+import type { Metadata } from 'next'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import { Inter } from 'next/font/google';
+import { Providers } from './providers';
+
+const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: "Echo - Your Voice at CU",
-  description: "Bridge the gap between students and management. Create waves, rally support, track change.",
-};
+  title: 'Echo App',
+  description: 'A platform for students to voice their concerns',
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased bg-primary-light">
-        {children}
+      <body className={`${inter.className} min-h-screen w-full relative bg-background`}>
+        <Header />
+        <Providers>
+          {children}
+        </Providers>
+        <Footer />
       </body>
     </html>
-  );
+  )
 }
