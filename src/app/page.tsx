@@ -1,9 +1,10 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full relative bg-background">      
+    <main className="min-h-screen max-w-screen w-full relative bg-background">      
       {/* Main Content */}
       <div className="relative z-10 container mx-auto px-4 py-6 md:py-3">
         {/* Feed Nav */}
@@ -29,7 +30,7 @@ export default function Home() {
               <h3 className="text-lg font-medium mb-4">Category</h3>
               <ul className="space-y-2">
                 <li className="p-2 bg-background rounded-lg font-medium flex items-center">
-                  All Announcement <span className="ml-auto bg-primary text-background w-6 h-6 flex items-center justify-center rounded-full text-sm">8</span>
+                  <Link href={"/"}>All Announcement <span className="ml-auto bg-primary text-background w-6 h-6 flex items-center justify-center rounded-full text-sm">8</span></Link>
                 </li>
                 <li className="p-2 hover:bg-gray-100 rounded-lg flex items-center transition-colors">
                   General
