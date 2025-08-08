@@ -2,14 +2,14 @@ import api from './api';
 import { AuthResponse, LoginCredentials, RegisterCredentials, User } from '@/types/auth';
 
 export const login = async (credentials: LoginCredentials): Promise<string> => {
-  const response = await api.post<AuthResponse>('/api/auth/login', credentials);
+  const response = await api.post<AuthResponse>('/auth/login', credentials);
   const token = response.data.data as string;
   localStorage.setItem('token', token);
   return token;
 };
 
 export const register = async (credentials: RegisterCredentials): Promise<User> => {
-  const response = await api.post<AuthResponse>('/api/auth/register', credentials);
+  const response = await api.post<AuthResponse>('/auth/register', credentials);
   return response.data.data as User;
 };
 
@@ -20,7 +20,7 @@ export const logout = () => {
 
 export const getCurrentUser = async (): Promise<User | null> => {
   try {
-    const response = await api.get<AuthResponse>('/api/auth/me');
+    const response = await api.get<AuthResponse>('/auth/me');
     return response.data.data as User;
   } catch {
     return null;
